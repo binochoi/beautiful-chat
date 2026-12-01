@@ -78,6 +78,8 @@ export default function contribute(client: PluginClientContext) {
       if (item.type !== "tool_call") return undefined;
       // Paseo can fold only its own tool rows. A plugin row breaks the run.
       if (foldsToolCalls) return undefined;
+      // 미디어 미리보기 도구는 media-studio 플러그인이 카드로 그리게 넘긴다.
+      if (/(^|__)preview_media$/.test(item.name)) return undefined;
       return {
         items: [
           {
